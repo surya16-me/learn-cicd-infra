@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learn-ci-cd
+  labels:
+    app: learn-ci-cd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learn-ci-cd
+  template:
+    metadata:
+      labels:
+        app: learn-ci-cd
+    spec:
+      containers:
+        - name: learn-ci-cd
+          image: learn-ci-cd:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /weatherforecast
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /weatherforecast
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
