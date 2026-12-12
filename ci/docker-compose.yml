@@ -16,7 +16,7 @@ services:
       - ci-net
 
   sonarqube:
-    image: sonarqube:lts-community
+    image: sonarqube:community
     container_name: ci-sonarqube
     restart: unless-stopped
     ports:
