@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: learn-ci-cd
-          image: learn-ci-cd:local
+          image: ghcr.io/surya16-me/learn-ci-cd:build-6
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
